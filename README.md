@@ -4,6 +4,49 @@ This repository serves as a collection of templates for various programming task
 
 ## Available Templates
 
+### Weaviate Template
+
+The Weaviate template provides a containerized Weaviate vector database instance with authentication and custom embedding model support. Located in the `weaviate_template` directory, it includes:
+
+- `docker-compose.yaml`: Defines the Weaviate service configuration
+- `Dockerfile.CustomEmbedding`: Dockerfile for custom embedding model integration
+
+#### Environment Variables
+
+Create a `.env` file in the `weaviate_template` directory with the following variables:
+
+```env
+WEAVIATE_IMAGE=image name
+WEAVIATE_PORT=http port
+WEAVIATE_GRPC_PORT=grcp port
+WEAVIATE_AUTH_CREDENTIALS_FILE=/etc/weaviate/weaviate.htpasswd
+QUERY_DEFAULTS_LIMIT=25
+WEAVIATE_AUTH_ALLOWED_KEYS=allowed user keys separated by commas
+WEAVIATE_AUTH_USERS= allowed user names separated by commas
+WEAVIATE_ROOT_USERS=root user
+WEAVIATE_AUTH_PROVIDER=basic
+AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=false
+PERSISTENCE_DATA_PATH=/var/lib/weaviate
+```
+
+#### Setup Steps
+
+1. Create authentication file using htpasswd (you'll need apache2-utils installed):
+   ```bash
+   htpasswd -cB users admin
+   ```
+   This will prompt for a password for the 'admin' user.
+
+2. Build the custom embedding model,albert_multilingual or any other you want, image:
+   ```bash
+   docker build -t albert_multilingual_embedding:latest -f Dockerfile.CustomEmbedding .
+   ```
+
+3. Start the Weaviate container:
+   ```bash
+   docker-compose up -d
+   ```
+
 ### MongoDB Template
 
 The MongoDB template provides a containerized MongoDB instance with authentication enabled. Located in the `mongodb_template` directory, it includes:

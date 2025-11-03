@@ -1,0 +1,2 @@
+FROM semitechnologies/transformers-inference:custom
+RUN MODEL_NAME=cservan/multilingual-albert-base-cased-128k  ./download.py
